@@ -836,6 +836,514 @@ body{overflow-x:hidden}
  html{scroll-behavior:auto}
 }
 
+
+
+/* =========================================================
+   Building 60 V7.0 — mobile consistency layer
+   Presentation-only: existing Firebase and app logic unchanged.
+   ========================================================= */
+@media (max-width: 850px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: 8px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .w, #app, #view, #nav {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  /* Header: stable, compact, and no longer sticky on phones */
+  #app > .top {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 16px;
+    backdrop-filter: none;
+  }
+
+  #app > .top .app-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    gap: 9px;
+  }
+
+  #app > .top .brand-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #app > .top .brand-info h1 {
+    font-size: clamp(16px, 4.5vw, 21px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  #who, #net {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  #th {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  #app > .top > .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: stretch;
+    width: 100%;
+    gap: 7px;
+  }
+
+  #app > .top > .row select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    grid-column: auto;
+  }
+
+  #app > .top > .row .btn {
+    min-width: 0;
+    min-height: 42px;
+    padding: 7px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Main navigation: one predictable horizontal strip */
+  #nav {
+    position: relative;
+    top: auto;
+    grid-column: 1;
+    grid-row: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+    min-height: 0;
+    margin: 0;
+    padding: 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    border-radius: 13px;
+  }
+
+  #nav:before { display: none !important; }
+
+  #nav button {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  #nav button.on {
+    box-shadow: inset 0 -3px 0 var(--ac);
+  }
+
+  #nav .s { display: inline !important; }
+  #nav .l { display: none !important; }
+
+  /* Content cards and headings */
+  #view {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  #view > .card,
+  #view .card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #view > .card {
+    padding: 13px;
+    border-radius: 15px;
+  }
+
+  #view .card > .top,
+  #view .top {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  #view .card > .top > .row,
+  #view .top > .row {
+    width: 100%;
+  }
+
+  #view .row {
+    gap: 7px;
+  }
+
+  #view .row > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #view .row input,
+  #view .row select {
+    flex: 1 1 125px;
+    width: 100%;
+  }
+
+  #view .row .btn {
+    min-height: 42px;
+    padding: 8px 11px;
+  }
+
+  #view input:not([type="checkbox"]):not([type="radio"]),
+  #view select,
+  #view textarea {
+    min-height: 42px;
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  /* Filter chips: even columns, no squeezed labels */
+  #view .chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+    padding: 2px 0;
+    margin: 8px 0;
+  }
+
+  #view .chips .chip {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Stats and charts */
+  #view .g,
+  #view .statgrid,
+  #view .finance-kpis,
+  #view .report-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  #view .g .card,
+  #view .statcard,
+  #view .finance-kpi,
+  #view .report-kpi {
+    min-width: 0;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  #view .g .card b,
+  #view .finance-kpi b,
+  #view .report-kpi b {
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  #view .g .card .mu,
+  #view .finance-kpi span,
+  #view .report-kpi span {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  #view .chart-grid,
+  #view .report-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  #view .chart-card {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  #view .chart-svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Ordinary data tables remain readable with intentional horizontal scroll */
+  #view .tw {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    border-radius: 11px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #view .tw table:not(.adm) {
+    display: table !important;
+    width: max-content;
+    min-width: 640px;
+    table-layout: auto;
+    font-size: 12px;
+  }
+
+  #view .tw table:not(.adm) thead { display: table-header-group !important; }
+  #view .tw table:not(.adm) tbody { display: table-row-group !important; width: auto !important; }
+  #view .tw table:not(.adm) tr {
+    display: table-row !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent;
+  }
+
+  #view .tw table:not(.adm) th,
+  #view .tw table:not(.adm) td {
+    display: table-cell !important;
+    width: auto !important;
+    min-width: 0;
+    padding: 9px 8px !important;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  #view .tw table:not(.adm) td:before { display: none !important; }
+
+  /* Admin apartment editor: each apartment becomes a clean, compact card */
+  #view .tw table.adm {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto;
+    border: 0;
+  }
+
+  #view .tw table.adm thead { display: none !important; }
+  #view .tw table.adm tbody { display: block !important; width: 100% !important; }
+
+  #view .tw table.adm tr,
+  #view .tw table.adm.one tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 9px;
+    width: 100% !important;
+    padding: 11px !important;
+    margin: 0 0 9px !important;
+    border: 1px solid var(--ln) !important;
+    border-radius: 13px;
+    background: var(--card) !important;
+  }
+
+  #view .tw table.adm tr.th { display: none !important; }
+
+  #view .tw table.adm td {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  #view .tw table.adm td:before {
+    content: attr(data-l);
+    display: block;
+    margin: 0 0 4px;
+    color: var(--mu);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  #view .tw table.adm td:first-child {
+    grid-column: 1 / -1 !important;
+    color: var(--ac);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  #view .tw table.adm td:nth-child(2),
+  #view .tw table.adm td:nth-child(3),
+  #view .tw table.adm td:nth-child(4),
+  #view .tw table.adm td:last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  #view .tw table.adm td input,
+  #view .tw table.adm td select {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 16px !important;
+  }
+
+  #view .tw table.adm .tenant-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 7px;
+  }
+
+  #view .tw table.adm td:last-child .btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  /* Dialogs, forms and action groups */
+  #mo {
+    align-items: flex-start;
+    padding: 9px;
+    overflow-y: auto;
+  }
+
+  #mb {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 18px);
+    margin: auto 0;
+    padding: 13px;
+    border-radius: 15px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #mb .top,
+  #mb .row {
+    min-width: 0;
+    gap: 7px;
+  }
+
+  #mb input,
+  #mb select,
+  #mb textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  #view .report-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 11px;
+  }
+
+  #view .report-filters label { min-width: 0; }
+  #view .report-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #view .report-actions .btn { min-width: 0; width: 100%; padding: 8px; font-size: 12px; }
+
+  #view .searchbar { position: static; width: 100%; }
+  #view .searchbar input { flex: 1 1 100%; width: 100%; min-width: 0; }
+
+  #toast {
+    bottom: 12px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  body { padding: 6px; }
+
+  #app > .top { padding: 10px; gap: 8px; }
+  #app > .top > .row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 5px;
+  }
+  #app > .top > .row .btn {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  #nav { gap: 5px; padding: 6px; }
+  #nav button { min-height: 40px; padding: 7px 10px; font-size: 12px; }
+
+  #view > .card { padding: 11px; border-radius: 13px; }
+  #view .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #view .g,
+  #view .statgrid,
+  #view .finance-kpis,
+  #view .report-kpis { gap: 6px; }
+
+  #view .tw table:not(.adm) { min-width: 590px; }
+  #view .tw table.adm tr { padding: 9px !important; gap: 8px; }
+
+  #mb { padding: 11px; }
+  #view .report-actions { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 360px) {
+  #app > .top > .row { grid-template-columns: minmax(0, 1fr) auto; }
+  #app > .top > .row select { grid-column: 1 / -1; }
+  #view .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view .g,
+  #view .statgrid,
+  #view .finance-kpis,
+  #view .report-kpis { grid-template-columns: minmax(0, 1fr); }
+  #nav button { padding-inline: 8px; font-size: 11px; }
+}
+
+/* Keep reduced-motion preferences respected */
+@media (prefers-reduced-motion: reduce) {
+  #app, #view, #nav, #view > .card, #view .chart-card,
+  #view button, #view .btn, #view .chip {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 </style>
 </head>
 <body>
