@@ -2174,7 +2174,19 @@ function noReq(id){const r=G.pending[id];if(confirm("رفض الطلب؟"))upd({
 function notificationItems(){
   const raw=isA()?(G.notifications?.admin||{}):(G.notifications?.residents?.[U.apt]||{});
   const read=isA()?(G.notificationReads?.admin||{}):(G.notificationReads?.residents?.[U.apt]||{});
-  return Object.entries(raw).map(([id,n])=>({id,...(n||{}),isRead:!!read[id]})).sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
+  const items=Object.entries(raw).map(([id,n])=>({id,...(n||{}),isRead:!!read[id]}));
+  if(isA())advNotifs().forEach(n=>items.push({...n,isRead:!!read[n.id]}));
+  return items.sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
+}
+function advNotifs(){
+  const out=[],me=myEmail(),T=isTreasurer();
+  advList().forEach(a=>{
+    if(a.void)return;
+    const by=(a.by||"").toLowerCase();
+    if(T&&!advSelf(a)&&advOwed(a)>0&&advPaid(a)===0)out.push({id:"advnew_"+a.id,title:"🤝 مبلغ مستحق السداد",message:`${a.byName||a.by} دفع ${num(a.amount)} ج من جيبه: ${a.desc||""}${a.projectId&&G.projects?.[a.projectId]?" (مشروع "+G.projects[a.projectId].name+")":""}${a.file?" — مرفق إيصال":""}`,createdAt:a.t||0});
+    if(by===me&&!advSelf(a))Object.entries(a.repayments||{}).forEach(([rid,r])=>{if(r&&!r.void)out.push({id:"advrep_"+rid,title:"💵 تم رد مبلغ لك",message:`أ. أحمد رد ${num(r.amount)} ج من: ${a.desc||""}${advOwed(a)>0?` (المتبقي ${num(advOwed(a))} ج)`:" — تم السداد بالكامل"}`,createdAt:r.t||0})});
+  });
+  return out;
 }
 function vNotifications(){
   const L=notificationItems(),unread=L.filter(x=>!x.isRead).length;
@@ -2720,8 +2732,24 @@ function vAdv(){
     const canVoid=!a.void&&(T||(a.by||"").toLowerCase()===mine)&&!paid;
     return `<tr${a.void?' style="opacity:.55"':""}><td>${fd(a.date)}</td><td>${esc(a.byName||a.by)}</td><td>${esc(a.desc||"")}${a.void?`<div class="mu">سبب الإلغاء: ${esc(a.void.reason||"")}</div>`:""}</td><td>${esc(pj)}</td><td>${num(a.amount)} ج</td><td>${advSelf(a)||a.void?"—":num(paid)+" ج"}${reps?`<div class="mu">${reps}</div>`:""}</td><td class="${o?"neg":""}">${o?num(o)+" ج":"—"}</td><td>${advStatus(a)}</td>
       <td><div style="display:flex;gap:6px;flex-wrap:wrap">${a.file?`<button class="btn gh" style="color:var(--tx)" onclick="showF('${a.file}')">🧾 إيصال</button>`:""}${T&&o>0?`<button class="btn" onclick="advRepay('${a.id}')">💵 تسجيل رد</button>`:""}${canVoid?`<button class="btn gh" style="color:var(--tx)" onclick="advVoid('${a.id}')">إلغاء</button>`:""}</div></td></tr>`}).join("")||'<tr><td colspan="9">لا توجد دفعات</td></tr>';
-  return sum+form+`<div class="card"><div class="top"><h3>🤝 سجل المدفوع من الجيب</h3><div class="row"><button class="chip ${advF==="open"?"on":""}" onclick="advF='open';render()">غير مردودة</button><button class="chip ${advF==="all"?"on":""}" onclick="advF='all';render()">الكل</button></div></div>
+  return sum+form+`<div class="card"><div class="top"><h3>🤝 سجل المدفوع من الجيب</h3><div class="row"><button class="btn gh" style="color:var(--tx)" onclick="advCsv()">📥 CSV</button><button class="btn gh" style="color:var(--tx)" onclick="advPrint()">🖨️ طباعة / PDF</button></div><div class="row"><button class="chip ${advF==="open"?"on":""}" onclick="advF='open';render()">غير مردودة</button><button class="chip ${advF==="all"?"on":""}" onclick="advF='all';render()">الكل</button></div></div>
     <div class="tw"><table><tr><th>التاريخ</th><th>الدافع</th><th>البيان</th><th>المشروع</th><th>المبلغ</th><th>المردود</th><th>المتبقي</th><th>الحالة</th><th></th></tr>${rows}</table></div></div>`;
+}
+function advRows(){
+  return advList().filter(a=>!a.void).map(a=>[fd(a.date),a.byName||a.by,a.desc||"",a.projectId?(G.projects?.[a.projectId]?.name||""):"عام",Number(a.amount||0),advSelf(a)?0:advPaid(a),advOwed(a),advSelf(a)?"دفعها أ. أحمد":advOwed(a)>0?(advPaid(a)>0?"رد جزئي":"لم يُرد"):"تم الرد"]);
+}
+const ADV_HEAD=["التاريخ","الدافع","البيان","المشروع","المبلغ","المردود","المتبقي","الحالة"];
+function advCsv(){
+  if(!isA())return toast("غير مصرح",1);
+  const rows=[ADV_HEAD,...advRows()],csv="\ufeff"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=`building60-advances-${today()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function advPrint(){
+  if(!isA())return toast("غير مصرح",1);
+  const w=window.open("","_blank");if(!w)return toast("اسمح بفتح النوافذ المنبثقة للطباعة",1);
+  const R=advRows();
+  w.document.write(`<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>المدفوع من الجيب</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #888;padding:6px;font-size:13px}th{background:#eee}</style><h2>عمارة 60 - المدفوع من جيب الأدمنز</h2><p>بتاريخ ${fd(today())} — إجمالي المستحق: <b>${num(advTotalOwed())} ج</b></p><table><tr>${ADV_HEAD.map(h=>`<th>${h}</th>`).join("")}</tr>${R.map(r=>`<tr>${r.map((v,i)=>`<td>${i>=4&&i<=6?num(v):esc(v)}</td>`).join("")}</tr>`).join("")}</table><script>onload=()=>print()<\/script></html>`);
+  w.document.close();
 }
 async function addAdv(){
   const amount=roundMoney($("#av-a").value),desc=$("#av-d").value.trim(),f=$("#av-f").files[0],date=$("#av-t").value||today(),pid=$("#av-p").value,asExp=$("#av-x").checked;
