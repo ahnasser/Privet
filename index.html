@@ -1,10 +1,10 @@
-<!-- Building 60 V6.9 — unified responsive interface; no data/business logic changes. -->
+<!-- Building 60 V8.0 — resident-first mobile experience; Firebase schema/rules unchanged. -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عمارة 60 - ساوث هيلز 2 | V6.9</title>
+<title>عمارة 60 - ساوث هيلز 2 | V8.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1220;--card:#131f33;--in:#0b1527;--ln:#263750;--tx:#e7eef8;--mu:#9aabc2;--ac:#45e0b0;--am:#ffd166;--rd:#ff718b;--bl:#75aaff;--shadow:0 12px 32px rgba(0,0,0,.16)}
@@ -1344,6 +1344,90 @@ body{overflow-x:hidden}
   }
 }
 
+
+
+/* V8.0 — resident-first guidance, simplified dashboard and small-screen readability */
+.resident-home{overflow:hidden}
+.resident-welcome-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:2px 0 15px;border-bottom:1px solid var(--ln)}
+.resident-welcome-head h2{margin:3px 0 2px;font-size:clamp(19px,3vw,25px);line-height:1.4;color:var(--tx)}
+.resident-welcome-head p{margin:0;color:var(--mu);font-size:13px}
+.resident-eyebrow{font-size:10px;letter-spacing:1px;color:var(--ac);font-weight:700}
+.resident-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.resident-kpi{min-width:0;background:var(--in);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.resident-kpi span,.resident-kpi small{display:block;color:var(--mu);font-size:11px;line-height:1.5}
+.resident-kpi b{display:block;font-size:clamp(17px,2vw,22px);line-height:1.45;margin:4px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.resident-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.resident-shortcuts button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:right;min-width:0;min-height:112px;padding:12px;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--tx);font:inherit;cursor:pointer}
+.resident-shortcuts button:active{transform:scale(.985)}
+.resident-shortcuts button>span{font-size:23px}
+.resident-shortcuts button b{font-size:13px;line-height:1.5}
+.resident-shortcuts button small{font-size:10px;line-height:1.5;color:var(--mu)}
+.resident-help-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:11px;border-top:1px solid var(--ln);font-size:12px;color:var(--mu)}
+.resident-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.resident-section-head h3{margin-bottom:3px}
+.resident-section-head p{margin:0 0 10px}
+.resident-instruction{padding:11px 13px;margin:10px 0 13px;border:1px solid color-mix(in srgb,var(--bl) 28%,var(--ln));border-right:3px solid var(--bl);border-radius:12px;background:color-mix(in srgb,var(--bl) 6%,var(--card));color:var(--mu);font-size:12px;line-height:1.8}
+.resident-empty{padding:18px 10px;text-align:center;color:var(--mu);font-size:13px}
+.guide-modal{max-width:540px;margin:auto;text-align:right}
+.guide-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:color-mix(in srgb,var(--ac) 12%,var(--card));font-size:25px;margin-bottom:10px}
+.guide-modal h2{font-size:21px;margin:0 0 5px;color:var(--tx)}
+.guide-lead{margin:0 0 14px;color:var(--mu);font-size:13px}
+.guide-steps{display:grid;gap:9px}
+.guide-steps>div,.guide-faq{padding:11px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--in)}
+.guide-steps b,.guide-faq b{display:block;margin-bottom:3px;color:var(--tx);font-size:13px}
+.guide-steps span,.guide-faq span{display:block;color:var(--mu);font-size:12px;line-height:1.75}
+.guide-note{margin:12px 0;padding:10px 12px;background:color-mix(in srgb,var(--am) 8%,var(--card));border:1px solid color-mix(in srgb,var(--am) 28%,var(--ln));border-radius:11px;color:var(--mu);font-size:11px;line-height:1.8}
+.guide-faq{margin:8px 0}
+.guide-primary{width:100%;margin-top:12px;min-height:46px}
+.receipt-toolbar{align-items:center}
+#view .reports-shell .report-table-title{margin-top:18px}
+#view .reports-shell .tw{margin-top:8px}
+#view .reports-shell .tw table td{overflow-wrap:anywhere}
+#view .payment-history{display:grid;gap:7px;min-width:0}
+@media(max-width:850px){
+ .resident-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .resident-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .resident-shortcuts button{min-height:96px}
+}
+@media(max-width:520px){
+ .resident-welcome-head{gap:7px;padding-bottom:12px}
+ .resident-welcome-head h2{font-size:18px}
+ .resident-welcome-head p{font-size:11px}
+ .resident-welcome-head .bd{font-size:10px;padding:3px 7px;white-space:nowrap}
+ .resident-kpis{gap:7px;margin:11px 0}
+ .resident-kpi{padding:10px;border-radius:12px}
+ .resident-kpi span,.resident-kpi small{font-size:10px}
+ .resident-kpi b{font-size:17px}
+ .resident-shortcuts{gap:7px}
+ .resident-shortcuts button{padding:10px;min-height:94px;border-radius:12px}
+ .resident-shortcuts button b{font-size:12px}
+ .resident-help-row{align-items:flex-start;flex-direction:column}
+ .resident-help-row .btn{width:100%}
+ .resident-instruction{font-size:11px;padding:9px 10px}
+ .mb{width:100%;max-height:94vh;padding:12px;border-radius:15px}
+ .receipt-toolbar{display:grid!important;grid-template-columns:1fr;gap:7px}
+ .receipt-toolbar .row{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .rc{padding:12px;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+ .rc .ln{gap:8px;align-items:flex-start;padding:4px 0}
+ .rc .ln b{text-align:left;max-width:62%;overflow-wrap:anywhere}
+ .sig{gap:14px;flex-direction:column;font-size:11px}
+ #view .reports-shell .report-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ #view .reports-shell .report-actions .btn{min-width:0;padding:8px 6px;font-size:11px;white-space:normal}
+ #view .reports-shell .report-kpis{grid-template-columns:1fr 1fr}
+ #view .reports-shell .report-kpi b{font-size:16px;overflow-wrap:anywhere}
+ #view .reports-shell .tw table tr{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 10px;padding:10px;margin-bottom:9px;border:1px solid var(--ln);border-radius:12px;background:var(--card)}
+ #view .reports-shell .tw table tr.th{display:none!important}
+ #view .reports-shell .tw table td{display:block!important;min-width:0;padding:0;border:0;white-space:normal;font-size:12px}
+ #view .reports-shell .tw table td:before{content:attr(data-l);display:block;color:var(--mu);font-size:10px;margin-bottom:2px}
+ #view .reports-shell .tw table td:last-child{grid-column:1/-1}
+}
+@media(max-width:360px){
+ .resident-kpi b{font-size:15px}
+ .resident-shortcuts button{min-height:90px}
+ #view .reports-shell .report-actions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.resident-shortcuts button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1681,7 +1765,33 @@ async function start(u){
   $("#ld").hidden=true; enter();
 }
 
-function enter(){$("#login").hidden=true;$("#app").hidden=false;tab=isA()?"sum":"me";initFlt();render()}
+function enter(){
+  $("#login").hidden=true;$("#app").hidden=false;tab=isA()?"sum":"me";initFlt();render();
+  if(!isA()){
+    let seen=false;try{seen=localStorage.getItem("b60-resident-guide-v1-"+U.email)==="1"}catch(e){}
+    if(!seen)openWelcome();
+  }
+}
+function welcomeMarkup(){return `<div class="guide-modal" dir="rtl">
+  <div class="guide-icon">🏢</div><h2>أهلاً بيك في Building 60</h2>
+  <p class="guide-lead">من هنا تقدر تتابع حساب شقتك وكل ما يخص العمارة بسهولة.</p>
+  <div class="guide-steps">
+    <div><b>١. حسابي</b><span>اعرف المطلوب منك، والمدفوع، والمتبقي، وراجع إيصالاتك.</span></div>
+    <div><b>٢. إرسال إثبات دفع</b><span>اختار الشهر والمبلغ وارفع صورة التحويل. الإدارة هتراجع الطلب وترد عليك.</span></div>
+    <div><b>٣. مصروفات ومشروعات العمارة</b><span>تابع المصروفات المسجلة والمشروعات ونصيب شقتك إن وجد.</span></div>
+  </div>
+  <div class="guide-note">ملحوظة: اختار السنة من أعلى الشاشة لمراجعة بيانات سنة مختلفة. ولو احتجت مساعدة اضغط «المساعدة» من صفحة حسابك.</div>
+  <button class="btn guide-primary" onclick="dismissWelcome()">تمام، ابدأ الاستخدام</button>
+</div>`}
+function openWelcome(){openMo(welcomeMarkup())}
+function dismissWelcome(){try{localStorage.setItem("b60-resident-guide-v1-"+U.email,"1")}catch(e){}closeMo()}
+function openHelp(){openMo(`<div class="guide-modal" dir="rtl"><div class="guide-icon">❔</div><h2>مساعدة Building 60</h2><p class="guide-lead">إجابات سريعة على الأسئلة الشائعة</p>
+  <div class="guide-faq"><b>إزاي أعرف المبلغ المطلوب مني؟</b><span>افتح «حسابي» لمراجعة إجمالي المطلوب والمتأخرات، أو «اشتراك الشهر» لمراجعة شهر محدد.</span></div>
+  <div class="guide-faq"><b>إزاي أشوف إيصالاتي؟</b><span>من «حسابي» افتح الشهر المطلوب، وهتلاقي حركات السداد وأزرار عرض الإيصالات المتاحة.</span></div>
+  <div class="guide-faq"><b>إزاي أرسل إثبات تحويل؟</b><span>افتح «إرسال إثبات دفع»، وحدد الشهر والمبلغ والتاريخ، ثم اختار صورة التحويل واضغط إرسال. الطلب يظل بانتظار مراجعة الإدارة.</span></div>
+  <div class="guide-faq"><b>إزاي أراجع مصروفات العمارة؟</b><span>افتح «مصروفات العمارة» وشوف البنود المسجلة والفواتير المرفقة إن وجدت.</span></div>
+  <div class="guide-faq"><b>فيه خطأ في بيانات شقتي، أعمل إيه؟</b><span>تواصل مع إدارة العمارة واذكر رقم الشقة والتفاصيل المطلوبة للتصحيح.</span></div>
+  <button class="btn guide-primary" onclick="closeMo()">إغلاق</button></div>`)}
 
 function mob(){
   document.querySelectorAll("#view table").forEach(t=>{
@@ -1707,9 +1817,9 @@ function render(){
   if(!G||!U)return;
   const np=Object.keys(G.pending||{}).length,
     T=isA()?[["req","الطلبات"+(np?` (${np})`:"")],["notifs","التنبيهات 🔔"],["sum","الملخص"],["finance","المراجعة المالية 💰"],["month","التحصيل الشهري"],["exp","المصروفات"],["cam","المشاريع"],["search","بحث 🔎"],["reports","التقارير 📊"],...((U.apt||adminApt)?[["me",isA()&&adminApt?"كشف شقة "+adminApt:"شقتي 🏠"]]:[]),["adm","الإدارة ⚙️"]]
-            :[["me","شقتي 🏠"],["send","رفع تحويل 📤"],["notifs","التنبيهات 🔔"],["sum","الملخص"],["month","التحصيل الشهري"],["exp","المصروفات"],["cam","المشاريع"]];
+            :[["me","حسابي 🏠"],["send","إرسال إثبات دفع 📤"],["notifs","الإشعارات 🔔"],["sum","ملخص العمارة"],["month","اشتراك الشهر"],["exp","مصروفات العمارة"],["cam","مشروعات العمارة"]];
   if(!T.some(t=>t[0]===tab))tab=T[0][0];
-  const LONG={req:"طلبات التحويل بانتظار الاعتماد",notifs:"مركز التنبيهات والإشعارات",sum:"ملخص خزينة العمارة",finance:"مراجعة الاشتراكات والتحصيل والمصروفات",month:"التحصيل الشهري للشقق",exp:"المصروفات وفواتير الصيانة",cam:"المشاريع الخاصة (الكاميرات وغيرها)",me:"كشف حساب شقتي وإيصالاتي",send:"رفع إشعار تحويل وسداد",adm:"الإدارة والإعدادات ⚙️",search:"بحث شامل عن شقة أو مالك أو رقم موبايل",reports:"تقارير المصروفات والمشروعات وكشوف الشقق"};
+  const LONG={req:"طلبات التحويل بانتظار الاعتماد",notifs:isA()?"مركز تنبيهات الإدارة":"رسائل وتحديثات تخص شقتك",sum:isA()?"ملخص خزينة العمارة":"نظرة عامة على العمارة",finance:"مراجعة الاشتراكات والتحصيل والمصروفات",month:isA()?"التحصيل الشهري للشقق":"راجع اشتراك شقتك والمدفوعات",exp:isA()?"المصروفات وفواتير الصيانة":"راجع مصروفات العمارة والفواتير المتاحة",cam:isA()?"المشاريع الخاصة (الكاميرات وغيرها)":"تابع مشروعات العمارة ونصيب شقتك",me:isA()?"كشف حساب الشقة وإيصالاتها":"مستحقاتك ومدفوعاتك وإيصالاتك",send:"إرسال صورة التحويل للإدارة لمراجعتها",adm:"الإدارة والإعدادات ⚙️",search:"بحث شامل عن شقة أو مالك أو رقم موبايل",reports:"تقارير المصروفات والمشروعات وكشوف الشقق"};
   $("#nav").innerHTML=T.map(([k,l])=>`<button class="${k===tab?"on":""}" onclick="go('${k}')"><span class="s">${l}</span><span class="l">${LONG[k]||l}${k==="req"&&np?` (${np})`:""}</span></button>`).join("");
   $("#who").textContent=isA()?"وضع المشرف 🛠️":`شقة ${U.apt} - ${apt(U.apt)}`;
   $("#view").innerHTML=({sum:vSum,finance:vFinance,month:vMonth,exp:vExp,cam:vCam,adm:vAdm,me:vMe,req:vReq,send:vSend,search:vSearch,reports:vReports,notifs:vNotifications})[tab]();
@@ -1872,6 +1982,7 @@ function vExp(){
     ${attBtn("xf"," فاتورة")}<button class="btn am" onclick="addExp()">إضافة</button></div></div>`:"";
   return form+`<div class="card"><div class="top"><h3>سجل مصروفات ${Y}</h3>
     <select onchange="expF=this.value;render()"><option value="ALL">كل الشهور</option>${MONTHS.map(m=>`<option ${m===expF?"selected":""}>${m}</option>`).join("")}</select></div>
+    ${!A?'<div class="resident-instruction">هنا تقدر تراجع المصروفات اللي سجلتها الإدارة للعمارة. لو فيه فاتورة أو صورة مرفقة، اضغط «عرض» لفتحها.</div>':""}
     <div class="tw"><table><tr><th>الشهر</th><th>البيان</th><th>المبلغ</th><th>التاريخ</th><th>الفاتورة</th></tr>${rows}</table></div>
     <div style="margin-top:8px">الإجمالي: <b class="neg">${num(tot)} ج</b></div></div>`;
 }
@@ -1979,7 +2090,7 @@ function togPrj(){
 function vMe(){
   const i=meApt();let paidTotal=0,dueTotal=0,arrears=0,surplus=0;
   const grid=MONTHS.map(m=>{
-    const p=pay(i,m),active=actM(i,m),reached=monthReached(m),need=active&&reached?dueFor(m,Y):0,forecast=active&&!reached?dueFor(m,Y):0;
+    const p=pay(i,m),active=actM(i,m),reached=monthReached(m,Y),need=active&&reached?dueFor(m,Y):0,forecast=active&&!reached?dueFor(m,Y):0;
     paidTotal+=p;dueTotal+=need;
     const late=Math.max(0,need-p),extra=reached?Math.max(0,p-need):p;
     arrears+=late;surplus+=extra;
@@ -1988,19 +2099,38 @@ function vMe(){
       <div class="statement-month-grid"><div><small>المطلوب</small><b>${reached?num(need):forecast?num(forecast)+" (قادم)":"—"} ج</b></div><div><small>المدفوع</small><b class="pos">${num(p)} ج</b></div><div><small>المتبقي</small><b class="${late?"neg":""}">${num(late)} ج</b></div><div><small>الرصيد الزائد</small><b>${num(extra)} ج</b></div></div>
       <div class="payment-history">${paymentHistoryHtml(i,m,isA(),Y)}</div></article>`;
   }).join("");
-  return `<div class="card">${isA()&&adminApt?`<button class="btn gh" style="color:var(--tx);margin-bottom:8px" onclick="adminApt=0;go('sum')">← رجوع للملخص</button>`:""}
-  <h3>كشف حساب شقة ${i} - ${esc(apt(i))}</h3>
-  <div class="g"><div class="card"><span class="mu">المطلوب حتى الآن</span><b>${num(dueTotal)} ج</b></div>
-  <div class="card"><span class="mu">إجمالي المدفوع</span><b class="pos">${num(paidTotal)} ج</b></div>
-  <div class="card"><span class="mu">المتأخرات</span><b class="${arrears?"neg":"pos"}">${num(arrears)} ج</b></div>
-  <div class="card"><span class="mu">رصيد زائد / مقدم</span><b>${num(surplus)} ج</b></div></div>
-  <div class="finance-note">الاشتراك يبدأ من يوليو 2026. الشهور القادمة لا تدخل في المتأخرات. كل حركة تحصيل تظهر بإيصال مستقل، والدفعات السابقة محفوظة كما هي.</div>
-  <h3>كشف الحركات الشهرية ${Y}</h3><div class="statement-months">${grid}</div>
-  ${prj().map(q=>`<div class="card"><h3>${esc(q.name)}${q.closed?" (مغلق)":""}</h3><div>نصيب الشقة: <b>${eligible(q,i)?num(share(q))+" ج":"غير مستحق"}</b> — المدفوع: <b>${num(pp(q,i))} ج</b></div>${eligible(q,i)&&pp(q,i)>0?`<button class="btn gh" style="margin-top:6px" onclick="rcptPrj('${q.id}',${i})">🖨️ إيصال المشروع</button>`:""}</div>`).join("")}
+  const currentDue=actM(i,selM)?dueFor(selM,Y):0,currentPaid=pay(i,selM),currentLeft=Math.max(0,currentDue-currentPaid);
+  const greeting=isA()&&adminApt?`كشف حساب الشقة ${i}`:`أهلاً بيك في حساب شقتك`;
+  const shortcuts=!isA()?`<section class="resident-shortcuts" aria-label="اختصارات سريعة">
+    <button onclick="go('month')"><span>📅</span><b>اشتراك الشهر</b><small>المطلوب والمدفوع</small></button>
+    <button onclick="go('send')"><span>📤</span><b>إرسال إثبات دفع</b><small>ارفع صورة التحويل</small></button>
+    <button onclick="go('cam')"><span>🏗️</span><b>مشروعات العمارة</b><small>نصيب شقتك وحالة السداد</small></button>
+    <button onclick="go('notifs')"><span>🔔</span><b>الإشعارات</b><small>آخر التحديثات والرسائل</small></button>
+  </section>`:"";
+  return `<div class="card resident-home">
+    ${isA()&&adminApt?`<button class="btn gh" style="color:var(--tx);margin-bottom:8px" onclick="adminApt=0;go('sum')">← رجوع لملخص العمارة</button>`:""}
+    <div class="resident-welcome-head"><div><span class="resident-eyebrow">BUILDING 60 · ${Y}</span><h2>${greeting}</h2><p>شقة ${i} — ${esc(apt(i))}</p></div><span class="bd ok">${isRented(i)?"مستأجرة":"حساب الساكن"}</span></div>
+    <div class="resident-kpis">
+      <div class="resident-kpi"><span>المتبقي حتى الآن</span><b class="${arrears?"neg":"pos"}">${num(arrears)} ج</b><small>مستحقات الشهور السابقة والحالية</small></div>
+      <div class="resident-kpi"><span>إجمالي المدفوع في ${Y}</span><b class="pos">${num(paidTotal)} ج</b><small>يشمل الدفعات المسجلة</small></div>
+      <div class="resident-kpi"><span>اشتراك ${selM}</span><b>${currentDue?num(currentDue)+" ج":"غير مستحق"}</b><small>${currentDue?`المدفوع ${num(currentPaid)} ج`:`السنة ${Y}`}</small></div>
+      <div class="resident-kpi"><span>المتبقي من اشتراك ${selM}</span><b class="${currentLeft?"neg":"pos"}">${currentDue?num(currentLeft)+" ج":"—"}</b><small>${currentDue?(currentLeft?"متبقي من الاشتراك":"تم سداد المطلوب أو أكثر"):"لا يوجد استحقاق لهذا الشهر"}</small></div>
+    </div>
+    ${shortcuts}
+    <div class="resident-help-row"><span>مش عارف توصل لحاجة؟</span><button class="btn gh" style="color:var(--tx)" onclick="openHelp()">❔ المساعدة والأسئلة الشائعة</button></div>
+  </div>
+  <div class="card"><div class="resident-section-head"><div><h3>تفاصيل حساب شقتك</h3><p class="mu">راجع كل شهر على حدة، وافتح سجل الدفعات لعرض الإيصال أو صورة إثبات السداد.</p></div><span class="bd">${Y}</span></div>
+    <div class="g"><div class="card"><span class="mu">إجمالي المطلوب حتى الآن</span><b>${num(dueTotal)} ج</b></div>
+    <div class="card"><span class="mu">إجمالي المدفوع</span><b class="pos">${num(paidTotal)} ج</b></div>
+    <div class="card"><span class="mu">المتأخرات</span><b class="${arrears?"neg":"pos"}">${num(arrears)} ج</b></div>
+    <div class="card"><span class="mu">رصيد زائد / مقدم</span><b>${num(surplus)} ج</b></div></div>
+    <div class="finance-note">الشهور القادمة لا تدخل في حساب المتأخرات. كل دفعة مسجلة تظهر في سجل الشهر بإيصال مستقل. اختيار السنة من أعلى الصفحة يغيّر الفترة المعروضة فقط.</div>
+    <div class="statement-months">${grid}</div>
+    ${prj().map(q=>`<div class="card"><h3>${esc(q.name)}${q.closed?" (مغلق)":""}</h3><div>نصيب الشقة: <b>${eligible(q,i)?num(share(q))+" ج":"غير مستحق"}</b> — المدفوع: <b>${num(pp(q,i))} ج</b></div>${eligible(q,i)&&pp(q,i)>0?`<button class="btn gh" style="margin-top:6px" onclick="rcptPrj('${q.id}',${i})">🧾 عرض إيصال المشروع</button>`:""}</div>`).join("")}
   </div>`;
 }
 function vSend(){
-  return `<div class="card"><h3>📤 رفع صورة تحويل (شقة ${U.apt})</h3><div class="mu" style="margin-bottom:8px">بعد الإرسال الأدمن بيراجع الصورة ويعتمد الدفعة.</div>
+  return `<div class="card resident-action-page"><h3>📤 إرسال إثبات دفع — شقة ${U.apt}</h3><div class="resident-instruction">اختار الشهر، واكتب المبلغ وتاريخ التحويل، ثم ارفع صورة واضحة للإيصال أو التحويل. الإدارة هتراجع الطلب قبل تسجيل الدفعة في حسابك.</div>
   <div class="row"><select id="sm">${MONTHS.map(m=>`<option ${m===selM?"selected":""}>${m}</option>`).join("")}</select>
   <input id="sa" type="number" min="1" value="${dueFor(selM,Y)}" style="width:110px"><input id="sd" type="date" value="${today()}">
   ${attBtn("sf"," صورة التحويل")}<button class="btn am" onclick="sendReq()">إرسال</button></div></div>`;
@@ -2233,6 +2363,7 @@ function vReports(){
     data.reduce((a,r)=>a+Number(r[3]||0),0);
   const title=reportType==="expenses"?"تقرير المصروفات":reportType==="projects"?"تقرير المشروعات":`كشف حساب شقة ${reportApt}`;
   return `<div class="card reports-shell"><div class="top"><div><h3>📊 مركز التقارير</h3><div class="chart-sub">قراءة وتحليل وتصدير — دون تعديل سجلات قاعدة البيانات</div></div><span class="bd ok">للمشرف</span></div>
+    <div class="resident-instruction">طريقة الاستخدام: اختار نوع التقرير أولًا، وبعدها حدد الشهر أو المشروع أو رقم الشقة. تقدر تراجع الرسوم والملخص، ثم تصدّر البيانات CSV أو تطبع التقرير وتحفظه PDF.</div>
     <div class="report-filters"><label>نوع التقرير <select id="rtype" onchange="reportType=this.value;render()">
       <option value="expenses" ${reportType==="expenses"?"selected":""}>المصروفات والفواتير</option>
       <option value="projects" ${reportType==="projects"?"selected":""}>المشروعات والتحصيل</option>
@@ -2240,7 +2371,7 @@ function vReports(){
     </select></label>${body}</div>
     <div class="report-kpis"><div class="report-kpi"><span>عدد السجلات</span><b>${data.length}</b></div><div class="report-kpi"><span>${reportType==="expenses"?"إجمالي المصروفات":"إجمالي المدفوع في التقرير"}</span><b>${num(total)} ج</b></div></div>
     ${reportCharts(data)}
-    <div class="report-actions"><button class="btn" onclick="exportReportCsv()">📥 تصدير CSV</button><button class="btn gh" onclick="printReport()">🖨️ طباعة / PDF</button></div>
+    <div class="report-actions"><button class="btn" onclick="exportReportCsv()">📥 تنزيل ملف Excel (CSV)</button><button class="btn gh" onclick="printReport()">🖨️ طباعة أو حفظ PDF</button></div>
     <h3 class="report-table-title">${title} — ${Y}</h3>${reportType==="projects"?`<div class="finance-note">كل القيم المالية معروضة حتى قرشين عشريين فقط. المتبقي = نصيب الشقة − المدفوع، مع الاحتفاظ بالدقة الأصلية في قاعدة البيانات.</div>`:""}<div class="tw"><table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>
       ${data.length?data.map(r=>`<tr>${r.map(v=>`<td>${esc(v==null?"—":String(v))}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${head.length}" class="mu">لا توجد بيانات مطابقة</td></tr>`}
     </tbody></table></div>
@@ -2488,7 +2619,7 @@ function vMonth(){return isA()?vMonthAdmin():vMonthRes()}
 function vCam(){return isA()?vCamAdmin():vCamRes()}
 function vMonthRes(){
   const i=U.apt,d=dueFor(selM,Y),k=MONTHS.indexOf(selM),pb=G.pub?.years?.[Y]||{},c=Number((pb.paid||[])[k]||0),t=Number((pb.due||[])[k]||0),p=pay(i,selM);
-  return `<div class="chips">${MONTHS.map(m=>`<button class="chip ${m===selM?"on":""}" onclick="selM='${m}';render()">${m}</button>`).join("")}</div>
+  return `<div class="resident-instruction">اختار الشهر لمراجعة اشتراك شقتك. أرقام التحصيل العامة تخص العمارة كلها، أما تفاصيل شقتك فتظهر في البطاقة بالأسفل.</div><div class="chips">${MONTHS.map(m=>`<button class="chip ${m===selM?"on":""}" onclick="selM='${m}';render()">${m}</button>`).join("")}</div>
   <div class="g"><div class="card"><span class="mu">تحصيل العمارة (${selM})</span><b class="pos">${num(c)} من ${num(t)} ج</b></div>
   <div class="card"><span class="mu">نسبة التحصيل</span><b>${t?Math.round(c/t*100):0}%</b></div></div>
   <div class="card"><h3>شقتي - ${selM} ${Y}</h3>
@@ -2498,8 +2629,8 @@ function vMonthRes(){
 }
 function vCamRes(){
   const L=prj(),i=U.apt;
-  if(!L.length)return '<div class="card mu">لا توجد مشاريع حاليًا</div>';
-  return L.map(q=>{
+  if(!L.length)return '<div class="card"><h3>مشروعات العمارة</h3><div class="resident-empty">لا توجد مشروعات مسجلة حاليًا. لو أضافت الإدارة مشروعًا جديدًا هيظهر هنا.</div></div>';
+  return `<div class="resident-instruction">المبالغ المعروضة توضح تكلفة المشروع ونصيب شقتك وحالة ما تم سداده. بعض المشروعات لا تشمل كل الشقق حسب حالة الإشغال وقت اعتماد المشروع.</div>`+L.map(q=>{
     const s=share(q),el=eligible(q,i),v=pp(q,i),tot=q.totalCost!=null?Number(q.totalCost):s*(q.eligibleApts?.length||0),col=Number(q.collected||0),f=q.files?.[i];
     return `<div class="card"><div class="top"><h3>${q.closed?"📦 ":""}${esc(q.name)}</h3><span class="mu">${esc(q.createdAt||"")}</span></div>
     <div class="g"><div class="card"><span class="mu">نصيب الشقة</span><b style="color:var(--am)">${num(s)} ج</b></div><div class="card"><span class="mu">إجمالي المشروع</span><b>${num(tot)} ج</b></div><div class="card"><span class="mu">المحصّل</span><b class="pos">${num(col)} ج</b></div><div class="card"><span class="mu">المتبقي</span><b class="neg">${num(Math.max(0,tot-col))} ج</b></div></div>
@@ -2533,7 +2664,7 @@ function rcptPrj(id,i){
   const q=G.projects[id],a=pp(q,i);if(a>0)openReceipt({i,amount:a,date:q.dates?.[i]||"",issued:today(),kind:"مساهمة مشروع",purpose:`مشروع: ${q.name}`,no:`B60-P-${String(id).slice(-5)}-${String(i).padStart(2,"0")}`});
 }
 function openReceipt(r){
-  openMo(`<div class="noprint top" style="margin-bottom:8px"><b>إيصال استلام إلكتروني</b><div class="row"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn gh" style="color:var(--tx)" onclick="closeMo()">إغلاق ✕</button></div></div>
+  openMo(`<div class="noprint top receipt-toolbar" style="margin-bottom:8px"><b>إيصال استلام إلكتروني</b><div class="row"><button class="btn" onclick="window.print()">🖨️ طباعة أو حفظ PDF</button><button class="btn gh" style="color:var(--tx)" onclick="closeMo()">إغلاق ✕</button></div></div>
   <div class="rc"><h2>إيصال استلام</h2><div style="text-align:center;margin-bottom:8px">عمارة 60 - ساوث هيلز 2</div>
   <div class="ln"><span>رقم الإيصال</span><b>${esc(r.no)}</b></div>
   <div class="ln"><span>نوع التحصيل</span><b>${esc(r.kind||"تحصيل")}</b></div>${r.method?`<div class="ln"><span>طريقة الدفع</span><b>${esc(r.method)}</b></div>`:""}
