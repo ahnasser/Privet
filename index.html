@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
 <meta name="description" content="نظام إدارة التحصيلات والمصروفات لعمارة 60 - ساوث هيلز 2">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1687,7 +1687,7 @@ body{overflow-x:hidden}
 <div class="w">
 
 <div id="login" class="card" style="text-align:center">
-  <h1>🏢 عمارة 60 - ساوث هيلز 2</h1><div class="mu" style="margin:4px 0 16px">نظام إدارة التحصيلات والمصروفات</div>
+  <h1><svg viewBox="130 124 252 264" aria-hidden="true" focusable="false" style="width:.764em;height:.8em;vertical-align:-.08em;margin-inline-end:.34em;display:inline-block"><path d="M130 388V250A126 126 0 0 1 256 124A126 126 0 0 1 382 250V388Z" fill="#ffd166"/><path d="M287.0 739 94.0 449C40.0 369 21.0 314 21.0 242C21.0 96 131.0 -13 280.0 -13C428.0 -13 533.0 97 533.0 252C533.0 388 447.0 486 329.0 486C305.0 486 292.0 484 269.0 476L446.0 739ZM278.0 370C348.0 370 400.0 315 400.0 239C400.0 162 351.0 109 281.0 109C207.0 109 154.0 163 154.0 239C154.0 317 204.0 370 278.0 370Z M1085.0 505C1085.0 655 988.0 752 838.0 752C686.0 752 590.0 654 590.0 499V247C590.0 176 604.0 126 637.0 81C683.0 20 754.0 -13 844.0 -13C929.0 -13 995.0 18 1038.0 77C1071.0 124 1085.0 173 1085.0 247ZM723.0 499C723.0 580 767.0 630 839.0 630C911.0 630 952.0 583 952.0 499V248C952.0 155 915.0 109 840.0 109C764.0 109 723.0 159 723.0 251Z" fill="#0b1220" transform="translate(162.026 330.791) scale(0.169935 -0.169935)"/></svg>عمارة 60 - ساوث هيلز 2</h1><div class="mu" style="margin:4px 0 16px">نظام إدارة التحصيلات والمصروفات</div>
   <button class="btn" style="width:100%;padding:12px" onclick="googleLogin()">الدخول بحساب Google 🔑</button>
   <div id="err" style="margin-top:10px"></div>
   <div id="ld" class="mu">جارٍ التحميل…</div>
@@ -1756,7 +1756,8 @@ function makeSeed(){
 
 let G=null,U=null,Y="2026",tab="sum",selM=MONTHS[new Date().getMonth()],expF="ALL",flt=new Set();
 const $=s=>document.querySelector(s);
-const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=t=>String(t??"").replace(/[&<>"'`]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[c]));
+const jq=v=>esc(JSON.stringify(String(v??"")).slice(1,-1).replace(/'/g,"\\'"));
 const roundMoney=v=>{const n=Number(v);return Number.isFinite(n)?Math.round((n+Number.EPSILON)*100)/100:0;};
 const num=v=>roundMoney(v).toLocaleString("en-US",{maximumFractionDigits:2});
 const fd=d=>d?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"—";
@@ -1856,14 +1857,14 @@ async function nextReceiptNumber(year=Y){
 function paymentHistoryHtml(i,m,admin=false,y=Y){
   const legacy=legacyPay(i,m,y),txs=paymentTransactions(i,m,y,true);
   let out="";
-  if(legacy>0)out+=`<div class="payment-line legacy"><div><b>دفعة سابقة مسجلة</b><small>قبل نظام الحركات المستقلة · ${fd(G.years?.[y]?.payDates?.[i]?.[m]||"")}</small></div><strong>${num(legacy)} ج</strong><button class="btn gh" onclick="rcptLegacy(${i},'${m}')">🖨️ إيصال سابق</button>${G.years?.[y]?.payFiles?.[i]?.[m]?`<button class="btn gh" onclick="showF('${esc(G.years[y].payFiles[i][m])}')">🧾 صورة السداد</button>`:""}</div>`;
+  if(legacy>0)out+=`<div class="payment-line legacy"><div><b>دفعة سابقة مسجلة</b><small>قبل نظام الحركات المستقلة · ${fd(G.years?.[y]?.payDates?.[i]?.[m]||"")}</small></div><strong>${num(legacy)} ج</strong><button class="btn gh" onclick="rcptLegacy(${i},'${jq(m)}')">🖨️ إيصال سابق</button>${G.years?.[y]?.payFiles?.[i]?.[m]?`<button class="btn gh" onclick="showF('${jq(G.years[y].payFiles[i][m])}')">🧾 صورة السداد</button>`:""}</div>`;
   out+=txs.map(t=>{
     const voided=t.status==="void";
     const method=t.method==="cash"?"نقدي":t.method==="transfer"?"تحويل بنكي":t.method==="instapay"?"إنستاباي":"أخرى";
     return `<div class="payment-line ${voided?"voided":""}">
       <div class="payment-line-main"><b>${esc(t.receiptNo||"إيصال")}${voided?' <span class="bd no">ملغي</span>':""}</b><small>${fd(t.date||"")} · ${method}${t.note?" · "+esc(t.note):""}</small></div>
       <strong class="${voided?"mu":"pos"}">${num(t.amount)} ج</strong>
-      ${!voided?`<button class="btn gh" onclick="printPaymentReceipt(${i},'${m}','${t.id}','${y}')">🖨️</button>${admin?`<button class="btn gh" onclick="editPaymentTransaction(${i},'${m}','${t.id}','${y}')">تعديل</button><button class="btn gh" onclick="voidPaymentTransaction(${i},'${m}','${t.id}','${y}')">إلغاء</button>${t.history?`<button class="btn gh" onclick="viewPaymentHistory(${i},'${m}','${t.id}','${y}')">سجل التعديل</button>`:""}`:""}${t.file?`<button class="btn gh" onclick="showF('${esc(t.file)}')">🧾</button>`:""}`:
+      ${!voided?`<button class="btn gh" onclick="printPaymentReceipt(${i},'${jq(m)}','${jq(t.id)}','${jq(y)}')">🖨️</button>${admin?`<button class="btn gh" onclick="editPaymentTransaction(${i},'${jq(m)}','${jq(t.id)}','${jq(y)}')">تعديل</button><button class="btn gh" onclick="voidPaymentTransaction(${i},'${jq(m)}','${jq(t.id)}','${jq(y)}')">إلغاء</button>${t.history?`<button class="btn gh" onclick="viewPaymentHistory(${i},'${jq(m)}','${jq(t.id)}','${jq(y)}')">سجل التعديل</button>`:""}`:""}${t.file?`<button class="btn gh" onclick="showF('${jq(t.file)}')">🧾</button>`:""}`:
       `<small>${esc(t.voidReason||"")}</small>`}
     </div>`;
   }).join("");
@@ -1880,7 +1881,7 @@ function openAddPayment(i,m,y=Y){
       <label>صورة إثبات الدفع (اختياري)<input id="pt-file" type="file" accept="image/*"></label>
       <label class="wide">ملاحظات (اختياري)<input id="pt-note" maxlength="180" placeholder="مثال: دفعة من الاشتراك المتبقي"></label>
     </div>
-    <div class="payment-modal-actions"><button class="btn am" onclick="savePaymentTransaction(${i},'${m}','${y}')">حفظ الدفعة وإصدار الإيصال</button></div>
+    <div class="payment-modal-actions"><button class="btn am" onclick="savePaymentTransaction(${i},'${jq(m)}','${jq(y)}')">حفظ الدفعة وإصدار الإيصال</button></div>
   </div>`);
 }
 const paymentSaveLocks=new Set();
@@ -1916,7 +1917,7 @@ function editPaymentTransaction(i,m,id,y=Y){
       <label>طريقة الدفع<select id="pe-method"><option value="cash" ${t.method==="cash"?"selected":""}>نقدي</option><option value="transfer" ${t.method==="transfer"?"selected":""}>تحويل بنكي</option><option value="instapay" ${t.method==="instapay"?"selected":""}>إنستاباي</option><option value="other" ${t.method==="other"?"selected":""}>أخرى</option></select></label>
       <label>ملاحظات<input id="pe-note" maxlength="180" value="${esc(t.note||"")}"></label>
       <label class="wide">سبب التصحيح (إجباري)<input id="pe-reason" maxlength="220" placeholder="اكتب سبب تعديل بيانات الدفعة"></label>
-    </div><div class="payment-modal-actions"><button class="btn am" onclick="savePaymentEdit(${i},'${m}','${id}','${y}')">حفظ التصحيح</button></div></div>`);
+    </div><div class="payment-modal-actions"><button class="btn am" onclick="savePaymentEdit(${i},'${jq(m)}','${jq(id)}','${jq(y)}')">حفظ التصحيح</button></div></div>`);
 }
 async function savePaymentEdit(i,m,id,y=Y){
   if(!isA())return toast("غير مصرح",1);
@@ -2094,7 +2095,7 @@ function render(){
             :[["me","حسابي 🏠"],["send","إرسال إثبات دفع 📤"],["notifs","الإشعارات 🔔"],["sum","ملخص العمارة"],["month","اشتراك الشهر"],["exp","مصروفات العمارة"],["cam","مشروعات العمارة"]];
   if(!T.some(t=>t[0]===tab))tab=T[0][0];
   const LONG={req:"طلبات التحويل بانتظار الاعتماد",notifs:isA()?"مركز تنبيهات الإدارة":"رسائل وتحديثات تخص شقتك",sum:isA()?"ملخص خزينة العمارة":"نظرة عامة على العمارة",finance:"مراجعة الاشتراكات والتحصيل والمصروفات",month:isA()?"التحصيل الشهري للشقق":"راجع اشتراك شقتك والمدفوعات",exp:isA()?"المصروفات وفواتير الصيانة":"راجع مصروفات العمارة والفواتير المتاحة",cam:isA()?"المشاريع الخاصة (الكاميرات وغيرها)":"تابع مشروعات العمارة ونصيب شقتك",me:isA()?"كشف حساب الشقة وإيصالاتها":"مستحقاتك ومدفوعاتك وإيصالاتك",send:"إرسال صورة التحويل للإدارة لمراجعتها",adm:"الإدارة والإعدادات ⚙️",adv:"مبالغ دفعها الأدمنز من جيبهم لحين ردها من أ. أحمد",search:"بحث شامل عن شقة أو مالك أو رقم موبايل",reports:"تقارير المصروفات والمشروعات وكشوف الشقق"};
-  $("#nav").innerHTML=T.map(([k,l])=>`<button class="${k===tab?"on":""}" onclick="go('${k}')"><span class="s">${l}</span><span class="l">${LONG[k]||l}${k==="req"&&np?` (${np})`:""}</span></button>`).join("");
+  $("#nav").innerHTML=T.map(([k,l])=>`<button class="${k===tab?"on":""}" onclick="go('${jq(k)}')"><span class="s">${l}</span><span class="l">${LONG[k]||l}${k==="req"&&np?` (${np})`:""}</span></button>`).join("");
   revealTab();
   $("#who").textContent=isA()?"وضع المشرف 🛠️":`شقة ${U.apt} - ${apt(U.apt)}`;
   $("#view").innerHTML=({sum:vSum,finance:vFinance,month:vMonth,exp:vExp,cam:vCam,adm:vAdm,me:vMe,req:vReq,send:vSend,search:vSearch,reports:vReports,notifs:vNotifications,adv:vAdv})[tab]();
@@ -2177,7 +2178,7 @@ function vSum(){
     </section>
   </div>`;
   return `<div class="card"><div class="top"><h3>🗓️ الشهور المحسوبة</h3><div class="row"><button class="chip" onclick="allM(true)">الكل</button><button class="chip" onclick="allM(false)">لا شيء</button></div></div>
-    <div class="chips">${MONTHS.map(m=>`<button class="chip ${flt.has(m)?"on":""}" onclick="togM('${m}')">${m}</button>`).join("")}</div></div>
+    <div class="chips">${MONTHS.map(m=>`<button class="chip ${flt.has(m)?"on":""}" onclick="togM('${jq(m)}')">${m}</button>`).join("")}</div></div>
   <div class="g"><div class="card"><span class="mu">🏠 إجمالي الشقق</span><b>${statusValue(statusSummary?.total??N)}</b></div><div class="card"><span class="mu">🟢 مقيمة</span><b>${statusValue(occupied)}</b></div><div class="card"><span class="mu">🟠 مستأجرة</span><b>${statusValue(rented)}</b></div><div class="card"><span class="mu">⚫ غير مقيمة</span><b>${statusValue(vacant)}</b>${!statusSummary&&!isA()?'<span class="cap">سيتم تحديث الملخص بعد دخول المشرف</span>':''}</div></div><div class="g"><div class="card"><span class="mu">الرصيد (الفترة)</span><b class="${c-x<0?"neg":"pos"}">${num(c-x)} ج</b><span class="cap">صافي التحصيلات بعد المصروفات</span></div>
     <div class="card"><span class="mu">المحصّل</span><b class="pos">${num(c)} ج</b><span class="cap">من مستهدف ${num(tg)} ج (${tg?Math.round(c/tg*100):0}%)</span></div>
     <div class="card"><span class="mu">المصروفات</span><b style="color:var(--am)">${num(x)} ج</b><span class="cap">${xn} بنود وفواتير صيانة</span></div>
@@ -2237,10 +2238,10 @@ function vMonthAdmin(){
       <td data-l="إجمالي المدفوع"><b class="${p?"pos":"mu"}">${num(p)} ج</b></td>
       <td data-l="المطلوب">${active?num(d)+" ج":"—"}</td>
       <td data-l="الموقف">${active?badge(p,d):`<span class="bd">${p?"سداد مسجل":"غير مستحقة"}</span>`}</td>
-      <td data-l="حركات التحصيل"><div class="payment-history">${history}</div>${A&&active?`<button class="btn am" style="margin-top:7px" onclick="openAddPayment(${i},'${selM}','${Y}')">➕ إضافة دفعة</button>`:""}</td></tr>`;
+      <td data-l="حركات التحصيل"><div class="payment-history">${history}</div>${A&&active?`<button class="btn am" style="margin-top:7px" onclick="openAddPayment(${i},'${jq(selM)}','${jq(Y)}')">➕ إضافة دفعة</button>`:""}</td></tr>`;
   }
   const c=ALLN().reduce((sum,i)=>sum+pay(i,selM),0);
-  return `<div class="chips">${MONTHS.map(m=>`<button class="chip ${m===selM?"on":""}" onclick="selM='${m}';render()">${m}</button>`).join("")}</div>
+  return `<div class="chips">${MONTHS.map(m=>`<button class="chip ${m===selM?"on":""}" onclick="selM='${jq(m)}';render()">${m}</button>`).join("")}</div>
   <div class="card"><div class="top"><h3>تحصيل ${selM} ${Y}</h3><span>المحصّل: <b class="pos">${num(c)} ج</b> من ${num(d*nActM(selM))} ج</span></div>
   ${A?'<div class="row" style="margin-bottom:8px"><button class="btn am" onclick="groupMsg()">📋 نسخ رسالة المتأخرين للجروب</button><button class="btn gh" style="color:var(--tx)" onclick="waGroup()">إرسال في واتساب 💬</button></div><div class="mu" style="margin-bottom:6px">يمكن تسجيل أكثر من دفعة للشقة في الشهر نفسه. كل دفعة لها إيصال مستقل وطريقة دفع وسجل تعديل/إلغاء.</div>':""}
   <div class="tw"><table><thead><tr><th>شقة</th><th>المالك</th><th>إجمالي المدفوع</th><th>المطلوب</th><th>الحالة</th><th>سجل الحركات / إضافة دفعة</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
@@ -2249,7 +2250,7 @@ function savePay(i){openAddPayment(i,selM,Y)}
 
 function vExp(){
   const A=isA(),list=exps().filter(e=>expF==="ALL"||e.month===expF),tot=list.reduce((s,e)=>s+Number(e.amount||0),0);
-  const rows=list.map(e=>`<tr><td>${esc(e.month)}</td><td style="white-space:normal">${esc(e.desc)}</td><td class="neg">${num(e.amount)} ج</td><td>${fd(e.date)}</td><td>${e.file?`<button class="btn gh" onclick="showF('${e.file}')">🧾</button> `:""}${A?`<button class="btn gh" onclick="delExp('${e.id}')">حذف</button>`:""}</td></tr>`).join("")
+  const rows=list.map(e=>`<tr><td>${esc(e.month)}</td><td style="white-space:normal">${esc(e.desc)}</td><td class="neg">${num(e.amount)} ج</td><td>${fd(e.date)}</td><td>${e.file?`<button class="btn gh" onclick="showF('${jq(e.file)}')">🧾</button> `:""}${A?`<button class="btn gh" onclick="delExp('${jq(e.id)}')">حذف</button>`:""}</td></tr>`).join("")
     ||`<tr><td colspan="5" class="mu" style="text-align:center;padding:16px">لا توجد مصروفات</td></tr>`;
   const form=A?`<div class="card"><h3>➕ تسجيل مصروف جديد</h3><div class="row">
     <select id="xm">${MONTHS.map(m=>`<option ${m===selM?"selected":""}>${m}</option>`).join("")}</select>
@@ -2286,10 +2287,10 @@ function vCamAdmin(){
       <td>${ed?`<input type="date" id="cd-${i}" value="${dt}">`:fd(dt)}</td>
       <td>${v>s+0.5?`<b class="bd" style="background:var(--in);color:var(--bl)">فائض ${num(v-s)} ج</b>`:badge(v,s)}</td>
       <td class="${v>=s?"":"neg"}">${num(Math.max(0,s-v))} ج</td>
-      <td><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${v>0?`<button class="btn gh" style="color:var(--tx)" title="طباعة إيصال استلام" onclick="rcptPrj('${p.id}',${i})">🖨️ إيصال</button>`:""}${f?`<button class="btn gh" style="color:var(--tx)" title="عرض صورة التحويل" onclick="showF('${f}')">🧾 صورة التحويل</button>`:""}${ed?attBtn("cf-"+i)+` <button class="btn" onclick="savePrj(${i})">حفظ</button>`:""}</div></tr>`;
+      <td><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${v>0?`<button class="btn gh" style="color:var(--tx)" title="طباعة إيصال استلام" onclick="rcptPrj('${jq(p.id)}',${i})">🖨️ إيصال</button>`:""}${f?`<button class="btn gh" style="color:var(--tx)" title="عرض صورة التحويل" onclick="showF('${jq(f)}')">🧾 صورة التحويل</button>`:""}${ed?attBtn("cf-"+i)+` <button class="btn" onclick="savePrj(${i})">حفظ</button>`:""}</div></tr>`;
   }
   const add=A?`<div class="card"><h3>➕ مشروع / تحصيل خاص جديد</h3><div class="row"><input id="pn" placeholder="اسم المشروع (مثال: دهان السلم)" style="flex:1;min-width:180px"><input id="ps" type="number" min="1" placeholder="إجمالي تكلفة المشروع (جنيه)" style="width:190px"><div class="row"><button type="button" class="btn gh" onclick="selAllPrj()">تحديد الكل</button><button type="button" class="btn gh" onclick="unselAllPrj()">إلغاء الكل</button></div><div id="prjApts" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;width:100%;margin-top:8px">${Array.from({length:N},(_,k)=>k+1).map(i=>`<label><input type="checkbox" class="prj-apt" value="${i}" checked> شقة ${i} ${apt(i)}</label>`).join("")}</div><button class="btn am" onclick="addPrj()">إنشاء وتقسيم</button></div></div>`:"";
-  const chips=L.length?`<div class="chips">${L.map(x=>`<button class="chip ${x.id===selP?"on":""}" onclick="selP='${x.id}';render()">${x.closed?"📦 ":""}${esc(x.name)}</button>`).join("")}</div>`:`<div class="card mu">لا توجد مشاريع حاليًا</div>`;
+  const chips=L.length?`<div class="chips">${L.map(x=>`<button class="chip ${x.id===selP?"on":""}" onclick="selP='${jq(x.id)}';render()">${x.closed?"📦 ":""}${esc(x.name)}</button>`).join("")}</div>`:`<div class="card mu">لا توجد مشاريع حاليًا</div>`;
   const body=p?`<div class="g"><div class="card"><span class="mu">👥 المشاركون</span><b>${na} </b></div><div class="card"><span class="mu">🚫 المستبعدون</span><b>${N-na}</b></div><div class="card"><span class="mu">نصيب كل شقة</span><b style="color:var(--am)">${num(s)} ج</b></div>
     <div class="card"><span class="mu">إجمالي المطلوب (${na} مشارك)</span><b>${num(p.totalCost!=null?p.totalCost:s*na)} ج</b></div>
     <div class="card"><span class="mu">المحصّل</span><b class="pos">${num(col)} ج</b></div>
@@ -2402,7 +2403,7 @@ function vMe(){
     <div class="card"><span class="mu">رصيد زائد / مقدم</span><b>${num(surplus)} ج</b></div></div>
     <div class="finance-note">الشهور القادمة لا تدخل في حساب المتأخرات. كل دفعة مسجلة تظهر في سجل الشهر بإيصال مستقل. اختيار السنة من أعلى الصفحة يغيّر الفترة المعروضة فقط.</div>
     <div class="statement-months">${grid}</div>
-    ${prj().map(q=>`<div class="card"><h3>${esc(q.name)}${q.closed?" (مغلق)":""}</h3><div>نصيب الشقة: <b>${eligible(q,i)?num(share(q))+" ج":"غير مستحق"}</b> — المدفوع: <b>${num(pp(q,i))} ج</b></div>${eligible(q,i)&&pp(q,i)>0?`<button class="btn gh" style="margin-top:6px" onclick="rcptPrj('${q.id}',${i})">🧾 عرض إيصال المشروع</button>`:""}</div>`).join("")}
+    ${prj().map(q=>`<div class="card"><h3>${esc(q.name)}${q.closed?" (مغلق)":""}</h3><div>نصيب الشقة: <b>${eligible(q,i)?num(share(q))+" ج":"غير مستحق"}</b> — المدفوع: <b>${num(pp(q,i))} ج</b></div>${eligible(q,i)&&pp(q,i)>0?`<button class="btn gh" style="margin-top:6px" onclick="rcptPrj('${jq(q.id)}',${i})">🧾 عرض إيصال المشروع</button>`:""}</div>`).join("")}
   </div>`;
 }
 function vSend(){
@@ -2423,7 +2424,7 @@ async function sendReq(){
 function vReq(){
   const L=Object.entries(G.pending||{}).filter(([,r])=>r).map(([id,r])=>({id,...r})).sort((a,b)=>a.t-b.t);
   const rows=L.map(r=>`<tr><td>${r.apt}</td><td>${esc(apt(r.apt))}</td><td>${esc(r.month)} ${esc(r.year||"")}</td><td>${num(r.amount)} ج</td><td>${fd(r.date)}</td>
-    <td><button class="btn gh" onclick="showF('${r.file}')">🧾 عرض</button> <button class="btn" onclick="okReq('${r.id}')">اعتماد</button> <button class="btn gh" onclick="noReq('${r.id}')">رفض</button></td></tr>`).join("")
+    <td><button class="btn gh" onclick="showF('${jq(r.file)}')">🧾 عرض</button> <button class="btn" onclick="okReq('${jq(r.id)}')">اعتماد</button> <button class="btn gh" onclick="noReq('${jq(r.id)}')">رفض</button></td></tr>`).join("")
     ||`<tr><td colspan="6" class="mu" style="text-align:center;padding:16px">لا توجد طلبات بانتظار الاعتماد</td></tr>`;
   return `<div class="card"><h3>📥 طلبات تحويل بانتظار الاعتماد</h3><div class="tw"><table><tr><th>شقة</th><th>المالك</th><th>الشهر</th><th>المبلغ</th><th>التاريخ</th><th></th></tr>${rows}</table></div></div>`;
 }
@@ -2469,7 +2470,7 @@ function vNotifications(){
     <div class="top"><b>${esc(n.title||"تنبيه من إدارة العمارة")}</b><span class="bd ${n.isRead?'':'ok'}">${n.isRead?'تمت القراءة':'جديد'}</span></div>
     <div style="margin:8px 0;white-space:pre-wrap">${esc(n.message||"")}</div>
     <div class="sr-meta"><span>${new Date(Number(n.createdAt||Date.now())).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}</span>${n.apt?`<span>شقة ${esc(n.apt)}</span>`:''}</div>
-    ${n.isRead?'':`<button class="btn gh" style="color:var(--tx)" onclick="markNotificationRead('${esc(n.id)}')">تحديد كمقروء</button>`}
+    ${n.isRead?'':`<button class="btn gh" style="color:var(--tx)" onclick="markNotificationRead('${jq(n.id)}')">تحديد كمقروء</button>`}
   </article>`).join("");
   return `<div class="card"><div class="top"><div><h3>🔔 مركز التنبيهات</h3><div class="mu">${isA()?"تنبيهات الإدارة وطلبات السكان":"تنبيهات تخص شقتك فقط"}</div></div><span class="bd ${unread?'wa':'ok'}">${unread} غير مقروء</span></div>
     ${cards||'<div class="chart-empty">لا توجد تنبيهات حتى الآن</div>'}
@@ -2908,7 +2909,7 @@ function vMonth(){return isA()?vMonthAdmin():vMonthRes()}
 function vCam(){return isA()?vCamAdmin():vCamRes()}
 function vMonthRes(){
   const i=U.apt,d=dueFor(selM,Y),k=MONTHS.indexOf(selM),pb=G.pub?.years?.[Y]||{},c=Number((pb.paid||[])[k]||0),t=Number((pb.due||[])[k]||0),p=pay(i,selM);
-  return `<div class="resident-instruction">اختار الشهر لمراجعة اشتراك شقتك. أرقام التحصيل العامة تخص العمارة كلها، أما تفاصيل شقتك فتظهر في البطاقة بالأسفل.</div><div class="chips">${MONTHS.map(m=>`<button class="chip ${m===selM?"on":""}" onclick="selM='${m}';render()">${m}</button>`).join("")}</div>
+  return `<div class="resident-instruction">اختار الشهر لمراجعة اشتراك شقتك. أرقام التحصيل العامة تخص العمارة كلها، أما تفاصيل شقتك فتظهر في البطاقة بالأسفل.</div><div class="chips">${MONTHS.map(m=>`<button class="chip ${m===selM?"on":""}" onclick="selM='${jq(m)}';render()">${m}</button>`).join("")}</div>
   <div class="g"><div class="card"><span class="mu">تحصيل العمارة (${selM})</span><b class="pos">${num(c)} من ${num(t)} ج</b></div>
   <div class="card"><span class="mu">نسبة التحصيل</span><b>${t?Math.round(c/t*100):0}%</b></div></div>
   <div class="card"><h3>شقتي - ${selM} ${Y}</h3>
@@ -2923,7 +2924,7 @@ function vCamRes(){
     const s=share(q),el=eligible(q,i),v=pp(q,i),tot=q.totalCost!=null?Number(q.totalCost):s*(q.eligibleApts?.length||0),col=Number(q.collected||0),f=q.files?.[i];
     return `<div class="card"><div class="top"><h3>${q.closed?"📦 ":""}${esc(q.name)}</h3><span class="mu">${esc(q.createdAt||"")}</span></div>
     <div class="g"><div class="card"><span class="mu">نصيب الشقة</span><b style="color:var(--am)">${num(s)} ج</b></div><div class="card"><span class="mu">إجمالي المشروع</span><b>${num(tot)} ج</b></div><div class="card"><span class="mu">المحصّل</span><b class="pos">${num(col)} ج</b></div><div class="card"><span class="mu">المتبقي</span><b class="neg">${num(Math.max(0,tot-col))} ج</b></div></div>
-    <div class="row">${el?`<span>دفعتك: <b>${num(v)} ج</b> من ${num(s)} ج</span>${badge(v,s)}${v>0?` <button class="btn gh" onclick="rcptPrj('${q.id}',${i})">🖨️ إيصال</button>`:""}${f?` <button class="btn gh" onclick="showF('${f}')">🧾 صورة التحويل</button>`:""}`:'<span class="mu">شقتك غير مستحقة على هذا المشروع</span>'}</div></div>`;
+    <div class="row">${el?`<span>دفعتك: <b>${num(v)} ج</b> من ${num(s)} ج</span>${badge(v,s)}${v>0?` <button class="btn gh" onclick="rcptPrj('${jq(q.id)}',${i})">🖨️ إيصال</button>`:""}${f?` <button class="btn gh" onclick="showF('${jq(f)}')">🧾 صورة التحويل</button>`:""}`:'<span class="mu">شقتك غير مستحقة على هذا المشروع</span>'}</div></div>`;
   }).join("");
 }
 
@@ -2935,7 +2936,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMo()});
 function gmSend(){window.open("https://wa.me/?text="+encodeURIComponent($("#gm").value),"_blank")}
 async function gmCopy(){try{await navigator.clipboard.writeText($("#gm").value);toast("تم النسخ ✓")}catch(e){$("#gm").select();toast("انسخ النص المحدد يدويًا")}}
 function waBtns(i){
-  const o=G.phones?.[i],t=isRented(i)?G.tenantPhones?.[i]:"",b=(w,l)=>` <button class="btn gh" style="color:var(--tx)" onclick="remind(${i},'${w}')">${l}</button>`;
+  const o=G.phones?.[i],t=isRented(i)?G.tenantPhones?.[i]:"",b=(w,l)=>` <button class="btn gh" style="color:var(--tx)" onclick="remind(${i},'${jq(w)}')">${l}</button>`;
   return o&&t?b("o","💬 المالك")+b("t","💬 المستأجر"):b(t&&!o?"t":"o","💬 تذكير");
 }
 
@@ -3006,7 +3007,7 @@ function vAdv(){
     const reps=Object.values(a.repayments||{}).filter(r=>r&&!r.void).sort((x,y)=>(x.date||"").localeCompare(y.date||"")).map(r=>`${fd(r.date)}: ${num(r.amount)} ج${r.note?" — "+esc(r.note):""}`).join("<br>");
     const canVoid=!a.void&&(T||(a.by||"").toLowerCase()===mine)&&!paid;
     return `<tr${a.void?' style="opacity:.55"':""}><td>${fd(a.date)}</td><td>${esc(a.byName||a.by)}</td><td>${esc(a.desc||"")}${a.void?`<div class="mu">سبب الإلغاء: ${esc(a.void.reason||"")}</div>`:""}</td><td>${esc(pj)}</td><td>${num(a.amount)} ج</td><td>${advSelf(a)||a.void?"—":num(paid)+" ج"}${reps?`<div class="mu">${reps}</div>`:""}</td><td class="${o?"neg":""}">${o?num(o)+" ج":"—"}</td><td>${advStatus(a)}</td>
-      <td><div style="display:flex;gap:6px;flex-wrap:wrap">${a.file?`<button class="btn gh" style="color:var(--tx)" onclick="showF('${a.file}')">🧾 إيصال</button>`:""}${T&&o>0?`<button class="btn" onclick="advRepay('${a.id}')">💵 تسجيل رد</button>`:""}${canVoid?`<button class="btn gh" style="color:var(--tx)" onclick="advVoid('${a.id}')">إلغاء</button>`:""}</div></td></tr>`}).join("")||'<tr><td colspan="9">لا توجد دفعات</td></tr>';
+      <td><div style="display:flex;gap:6px;flex-wrap:wrap">${a.file?`<button class="btn gh" style="color:var(--tx)" onclick="showF('${jq(a.file)}')">🧾 إيصال</button>`:""}${T&&o>0?`<button class="btn" onclick="advRepay('${jq(a.id)}')">💵 تسجيل رد</button>`:""}${canVoid?`<button class="btn gh" style="color:var(--tx)" onclick="advVoid('${jq(a.id)}')">إلغاء</button>`:""}</div></td></tr>`}).join("")||'<tr><td colspan="9">لا توجد دفعات</td></tr>';
   return sum+form+`<div class="card"><div class="top"><h3>🤝 سجل المدفوع من الجيب</h3><div class="row"><button class="btn gh" style="color:var(--tx)" onclick="advCsv()">📥 CSV</button><button class="btn gh" style="color:var(--tx)" onclick="advPrint()">🖨️ طباعة / PDF</button></div><div class="row"><button class="chip ${advF==="open"?"on":""}" onclick="advF='open';render()">غير مردودة</button><button class="chip ${advF==="all"?"on":""}" onclick="advF='all';render()">الكل</button></div></div>
     <div class="tw"><table><tr><th>التاريخ</th><th>الدافع</th><th>البيان</th><th>المشروع</th><th>المبلغ</th><th>المردود</th><th>المتبقي</th><th>الحالة</th><th></th></tr>${rows}</table></div></div>`;
 }
@@ -3043,7 +3044,7 @@ function advRepay(id){
   const a=G.advances[id];if(!a||!isTreasurer())return;
   openMo(`<div class="top" style="margin-bottom:8px"><b>💵 تسجيل رد لـ ${esc(a.byName||a.by)}</b><button class="btn gh" style="color:var(--tx)" onclick="closeMo()">✕</button></div>
   <div class="mu" style="margin-bottom:8px">${esc(a.desc||"")} — المتبقي ${num(advOwed(a))} ج</div>
-  <div class="row"><input id="rp-a" type="number" min="1" step="any" value="${advOwed(a)}" style="width:150px"><input id="rp-d" type="date" value="${today()}"><input id="rp-n" placeholder="ملاحظة (اختياري)" style="flex:1;min-width:150px"><button class="btn am" onclick="saveRepay('${id}')">حفظ</button></div>`);
+  <div class="row"><input id="rp-a" type="number" min="1" step="any" value="${advOwed(a)}" style="width:150px"><input id="rp-d" type="date" value="${today()}"><input id="rp-n" placeholder="ملاحظة (اختياري)" style="flex:1;min-width:150px"><button class="btn am" onclick="saveRepay('${jq(id)}')">حفظ</button></div>`);
 }
 function saveRepay(id){
   const a=G.advances[id];if(!a||!isTreasurer())return;
